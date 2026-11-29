@@ -6,7 +6,13 @@ const port = process.env.PORT || 3000;
 
 // create request handler function (this is the server brain)
 const requestHandler = (request, response) => {
-    switch (request.url) {
+    console.log(request)
+
+    const parts = request.url.split('?')
+    const path = parts[0]
+    const queryString = parts[1]
+
+    switch (path) {
         case '/users':
             switch (request.method) {
                 case 'GET': 
