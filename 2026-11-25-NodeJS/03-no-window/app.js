@@ -8,6 +8,7 @@ console.log('hello world')
 // in nodejs, the window object does not exist
 // because there is no window!
 alert('hello world')
+// this is actually window.alert('hello world')
 
 // however, instead of being contained by a window
 // nodejs is contained by a process...
