@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "password-generator-shaharsol-froyke": "^2.0.0"
+  },
+  "type": "module",
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}
