@@ -12,6 +12,11 @@ const getUsers = (req, res, next) => {
     res.json(users)
 }
 
+const getUser = (req, res, next) => {
+    console.log(`will get user with id ${req.params.userId}`)
+    res.send('got the required user....')
+}
+
 const addUser = (req, res, next) => {
     res.status(201).send('<h1>added a user...</h1>')
 }
@@ -37,6 +42,7 @@ const connectMySQL = (req, res, next) => {
 app.use('/', logRequest)
 app.use('/users', connectMySQL)
 app.get('/users', getUsers)
+app.get('/users/:userId', getUser)
 app.post('/users', addUser)
 app.use('/users', notSupported)
 app.use('/', notFound)
