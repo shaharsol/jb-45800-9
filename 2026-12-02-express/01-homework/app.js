@@ -71,6 +71,7 @@ const addPost = (req, res, next) => {
 app.use('/', express.json())
 app.use('/', express.urlencoded())
 app.use('/', logRequest)
+
 app.use('/users', connectMySQL)
 app.get('/users', getUsers)
 app.get('/users/:userId', getUser)

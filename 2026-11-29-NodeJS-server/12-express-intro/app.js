@@ -32,11 +32,13 @@ const connectMySQL = (req, res, next) => {
     next()
 }
 
-app.use('/', logRequest)
+// use employ a match condition of "starts with"
+// get, post, patch, put, delete etc http verbs, employ the match condition of ===
+app.use('/', logRequest) // will apply to /, /users, /posts, /fsdfsd/fsd/fsd/fsd/
 app.use('/users', connectMySQL)
 app.get('/users', getUsers)
 app.post('/users', addUser)
-app.use('/users', notSupported)
+app.use('/users', notSupported) // will aply to /users, /users/jhellop
 app.use('/', notFound)
 
 
