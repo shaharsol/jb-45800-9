@@ -1,0 +1,8 @@
+{
+    "app": {
+        "secret": "FROYKE_SECRET"
+    },
+    "db": {
+        "password": "DATABASE_PASSWORD"
+    }
+}
