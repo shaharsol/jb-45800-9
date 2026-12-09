@@ -5,6 +5,9 @@ const sequelize = new Sequelize({
     dialect: 'mysql',
     models: [],
     logging: console.log,
+    dialectOptions: {
+        allowPublicKeyRetrieval: true,
+    },
     // this is tedious:
     // username: config.get<string>('db.username'),
     // password: config.get<string>('db.password'),
