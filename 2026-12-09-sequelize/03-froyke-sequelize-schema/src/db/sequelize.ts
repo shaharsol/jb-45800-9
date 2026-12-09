@@ -1,10 +1,11 @@
 import { Sequelize } from "sequelize-typescript";
 import config from 'config'
 import User from "../models/User.js";
+import Post from "../models/Post.js";
 
 const sequelize = new Sequelize({
     dialect: 'mysql',
-    models: [ User ],
+    models: [ User, Post ],
     logging: console.log,
     dialectOptions: {
         allowPublicKeyRetrieval: true,

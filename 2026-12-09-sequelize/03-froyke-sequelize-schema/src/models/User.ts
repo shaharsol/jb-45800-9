@@ -1,4 +1,5 @@
-import { AllowNull, Column, DataType, Default, Index, Model, PrimaryKey, Table } from "sequelize-typescript";
+import { AllowNull, Column, DataType, Default, HasMany, Index, Model, PrimaryKey, Table } from "sequelize-typescript";
+import Post from "./Post.js";
 
 @Table({
     underscored: true
@@ -22,4 +23,10 @@ export default class User extends Model{
     @AllowNull(false)
     @Column(DataType.STRING(30))
     name: string
+
+    @HasMany(() => Post, {
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE'
+    })    
+    posts: Post[]
 }
