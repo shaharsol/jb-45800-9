@@ -27,9 +27,9 @@ async function getData (req: Request, res: Response, next: NextFunction) {
     }
 }
 
-function filterData (req: Request, res: Response, next: NextFunction) {
+function filterData (req: Request<{}, {}, {}, {filter: string}>, res: Response, next: NextFunction) {
     if (req.query.filter) {
-        req.users = req.users.filter(({firstName}) => firstName.includes(req.query.filter as string))
+        req.users = req.users.filter(({firstName}) => firstName.includes(req.query.filter))
     }
     next()
 }

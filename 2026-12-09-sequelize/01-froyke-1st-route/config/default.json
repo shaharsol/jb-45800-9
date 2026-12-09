@@ -1,0 +1,13 @@
+{
+    "app": {
+        "port": 3000,
+        "name": "Froyke",
+        "secret": ""
+    },
+    "db": {
+        "host": "localhost",
+        "port": 3306,
+        "user": "root",
+        "password": ""
+    }
+}

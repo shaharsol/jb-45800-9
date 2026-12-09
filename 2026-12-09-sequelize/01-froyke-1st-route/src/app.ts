@@ -1,0 +1,28 @@
+import config from 'config'
+import express, { type NextFunction, type Request, type Response } from 'express'
+import profileRouter from './routers/profile.js'
+import notFound from './middlewares/not-found.js'
+import logError from './middlewares/error/log-error.js'
+import respondError from './middlewares/error/respond-error.js'
+
+const port = config.get<number>('app.port')
+const appName = config.get<string>('app.name')
+const secret = config.get<string>('app.secret')
+
+declare global {
+    namespace Express {
+        interface Request {
+        }
+    }
+}
+
+const app = express()
+
+app.use('/profile', profileRouter)
+app.use('/', notFound)
+
+// error middlewares
+app.use('/', logError)
+app.use('/', respondError)
+
+app.listen(port, () => console.log(`${appName} started ts express on port ${port}, secret is ${secret}`))
