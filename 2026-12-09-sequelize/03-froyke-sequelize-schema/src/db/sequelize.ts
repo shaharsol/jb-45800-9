@@ -3,10 +3,11 @@ import config from 'config'
 import User from "../models/User.js";
 import Post from "../models/Post.js";
 import Comment from "../models/Comment.js";
+import Follow from "../models/Follow.js";
 
 const sequelize = new Sequelize({
     dialect: 'mysql',
-    models: [ User, Post, Comment ],
+    models: [ User, Post, Comment, Follow ],
     logging: console.log,
     dialectOptions: {
         allowPublicKeyRetrieval: true,

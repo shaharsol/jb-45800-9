@@ -20,8 +20,12 @@ export default class Post extends Model {
     @Column(DataType.STRING)
     title: string
 
+    @AllowNull(false)
     @Column(DataType.TEXT)
     body: string
+
+    @Column(DataType.STRING)
+    imageUrl: string
 
     @BelongsTo(() => User)
     user: User
