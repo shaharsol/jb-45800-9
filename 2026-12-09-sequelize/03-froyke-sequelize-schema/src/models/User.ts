@@ -1,5 +1,6 @@
 import { AllowNull, Column, DataType, Default, HasMany, Index, Model, PrimaryKey, Table } from "sequelize-typescript";
 import Post from "./Post.js";
+import Comment from './Comment.js'
 
 @Table({
     underscored: true
@@ -29,4 +30,10 @@ export default class User extends Model{
         onUpdate: 'CASCADE'
     })    
     posts: Post[]
+
+    @HasMany(() => Comment, {
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE'
+    })
+    comments: Comment[]
 }
