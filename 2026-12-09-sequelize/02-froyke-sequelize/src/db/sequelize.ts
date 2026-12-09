@@ -1,0 +1,18 @@
+import { Sequelize } from "sequelize-typescript";
+import config from 'config'
+
+const sequelize = new Sequelize({
+    dialect: 'mysql',
+    models: [],
+    logging: console.log,
+    // this is tedious:
+    // username: config.get<string>('db.username'),
+    // password: config.get<string>('db.password'),
+    // host: config.get<string>('db.host'),
+    // port: config.get<number>('db.port'),
+    // database: config.get<string>('db.database')
+    // this is clearer and shorter:
+    ...config.get('db')
+})
+
+export default sequelize
