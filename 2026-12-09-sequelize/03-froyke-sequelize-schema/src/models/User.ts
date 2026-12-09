@@ -1,0 +1,25 @@
+import { AllowNull, Column, DataType, Default, Index, Model, PrimaryKey, Table } from "sequelize-typescript";
+
+@Table({
+    underscored: true
+})
+export default class User extends Model{
+
+    @PrimaryKey
+    @Default(DataType.UUIDV4)
+    @Column(DataType.UUID)
+    id: string
+
+    @AllowNull(false)
+    @Index({ unique: true })
+    @Column(DataType.STRING(30))
+    username: string
+
+    @AllowNull(false)
+    @Column(DataType.STRING(30))
+    password: string
+
+    @AllowNull(false)
+    @Column(DataType.STRING(30))
+    name: string
+}
