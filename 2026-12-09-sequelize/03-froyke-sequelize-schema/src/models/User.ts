@@ -44,4 +44,13 @@ export default class User extends Model{
     @BelongsToMany(() => User, () => Follow, 'followerId', 'followeeId')
     following: User[]
 
+
+    // If we used the college database that we used when we learnt SQL schema
+    // the M:M relation would have looked much simpler:
+    // @BelongsToMany(() => Student, () => Enrollment)
+    // students: Student[]
+
+    // @BelongsToMany(() => Course, () => Enrollment)
+    // courses: Course[]
+
 }
