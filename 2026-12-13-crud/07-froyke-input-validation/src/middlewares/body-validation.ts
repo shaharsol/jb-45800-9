@@ -4,7 +4,7 @@ import type { ObjectSchema } from "joi";
 export default function bodyValidation(validator: ObjectSchema) {
     return async function (req: Request, res: Response, next: NextFunction) {
         try {
-            validator.validateAsync(req.body)
+            req.body = await validator.validateAsync(req.body)
             next()
         } catch (e) {
             next({
