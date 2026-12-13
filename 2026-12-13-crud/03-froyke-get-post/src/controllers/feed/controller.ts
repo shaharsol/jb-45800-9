@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from "express";
 import User from "../../models/User.js";
 import Post from "../../models/Post.js";
 import Comment from "../../models/Comment.js";
+import { postIncludes } from "../../types/posts.js";
 
 export async function getFeed(req: Request, res: Response, next: NextFunction) {
     
@@ -15,10 +16,7 @@ export async function getFeed(req: Request, res: Response, next: NextFunction) {
                 include: [ {
                     model: Post,
                     order: [['createdAt', 'DESC']],
-                    include: [ User, {
-                        model: Comment,
-                        include: [ User ]
-                    }]
+                    include: postIncludes
                 } ]
             } ]
         })

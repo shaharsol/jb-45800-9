@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from "express";
 import User from "../../models/User.js";
 import Post from "../../models/Post.js";
 import Comment from "../../models/Comment.js";
+import { postIncludes } from "../../types/posts.js";
 
 export async function getProfile(req: Request, res: Response, next: NextFunction) {
 
@@ -10,10 +11,7 @@ export async function getProfile(req: Request, res: Response, next: NextFunction
     const { posts } = await User.findByPk(userId, {
         include: [ {
             model: Post,
-            include: [ User, {
-                model: Comment,
-                include: [ User ]
-            } ]
+            include: postIncludes
         } ]
     })
     res.json(posts)
@@ -29,10 +27,7 @@ export async function getProfile(req: Request, res: Response, next: NextFunction
 export async function getPost(req: Request<{postId: string}>, res: Response, next: NextFunction) {
     const { postId } = req.params
     const post = await Post.findByPk(postId, {
-        include: [ User, {
-            model: Comment,
-            include: [ User ]
-        } ]
+        include: postIncludes
     })
     res.json(post)
 }
