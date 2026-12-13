@@ -47,3 +47,23 @@ export async function getPost(req: Request<{postId: string}>, res: Response, nex
         next(e)
     }
 }
+
+export async function deletePost(req: Request<{postId: string}>, res: Response, next: NextFunction) {
+    try {
+        const { postId } = req.params
+        // this is not efficient! two db accesses in order to delete a record
+        // const post = await Post.findByPk(postId)
+        // if(!post) return next(...)
+        // await post.destroy()
+        const numberOfDeletedRows = await Post.destroy({ where: { id: postId }})
+
+        if (numberOfDeletedRows === 0) return next ({
+            status: 404,
+            message: 'you tried to delete a non existing post'
+        })
+
+        res.json({ success: true })
+    } catch (e) {
+        next(e)
+    }
+}
