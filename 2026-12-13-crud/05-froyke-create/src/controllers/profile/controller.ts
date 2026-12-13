@@ -1,0 +1,93 @@
+import type { NextFunction, Request, Response } from "express";
+import User from "../../models/User.js";
+import Post from "../../models/Post.js";
+import Comment from "../../models/Comment.js";
+import { postIncludes } from "../../types/posts.js";
+
+export async function getProfile(req: Request, res: Response, next: NextFunction) {
+
+    try {
+        const userId = '1230ae30-dc4f-4752-bd84-092956f5c633';
+
+        const { posts } = await User.findByPk(userId, {
+            include: [ {
+                model: Post,
+                include: postIncludes
+            } ]
+        })
+        res.json(posts)
+
+        // const posts = await Post.findAll({
+        //     where: {
+        //         userId
+        //     }
+        // })
+        // res.json(posts)
+
+    } catch (e) {
+        next(e)
+    }
+}
+
+export async function getPost(req: Request<{postId: string}>, res: Response, next: NextFunction) {
+    try {
+        const { postId } = req.params
+        const post = await Post.findByPk(postId, {
+            include: postIncludes
+        })
+
+        if (!post) return next({
+            status: 404,
+            message: 'post id not found'
+        })
+        
+        res.json(post)
+
+    } catch (e) {
+        next(e)
+    }
+}
+
+export async function deletePost(req: Request<{postId: string}>, res: Response, next: NextFunction) {
+    try {
+        const { postId } = req.params
+        // this is not efficient! two db accesses in order to delete a record
+        // const post = await Post.findByPk(postId)
+        // if(!post) return next(...)
+        // await post.destroy()
+        const numberOfDeletedRows = await Post.destroy({ where: { id: postId }})
+
+        if (numberOfDeletedRows === 0) return next ({
+            status: 404,
+            message: 'you tried to delete a non existing post'
+        })
+
+        res.json({ success: true })
+    } catch (e) {
+        next(e)
+    }
+}
+
+export async function createPost(req: Request<{}, {}, { title: string, body: string }>, res: Response, next: NextFunction) {
+    try {
+
+        const userId = '1230ae30-dc4f-4752-bd84-092956f5c633';
+
+        console.log(req.body)
+
+        const newPost = await Post.create({
+            ...req.body,
+            userId,
+            imageUrl: ''
+        })
+
+        await newPost.reload({
+            include: postIncludes
+        })
+
+        res.json(newPost)
+
+    } catch (e) {
+        next(e)
+    }
+}
