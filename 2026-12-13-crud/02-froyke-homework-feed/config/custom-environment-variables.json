@@ -1,0 +1,10 @@
+{
+    "app": {
+        "secret": "FROYKE_SECRET",
+        "forceSync": "FORCE_SYNC"
+    },
+    "db": {
+        "password": "DATABASE_PASSWORD",
+        "host": "DATABASE_HOST"
+    }
+}
