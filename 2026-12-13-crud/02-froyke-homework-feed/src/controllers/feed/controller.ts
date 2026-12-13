@@ -27,6 +27,12 @@ export async function getFeed(req: Request, res: Response, next: NextFunction) {
             return [...cummulative, ...posts]
         }, [])
 
+        // here we can use sort to sort the array, we can't let the db do it because it doesn't
+        // return a single array of posts. so the `order` in the sequelize command, actually tells 
+        // the db to sort the post PER following, but once we merge all the posts array to a single
+        // array, we lose the original sort.
+        // in other words, if we reduce the db response, we should also sort
+
         res.json(feed)
 
         
