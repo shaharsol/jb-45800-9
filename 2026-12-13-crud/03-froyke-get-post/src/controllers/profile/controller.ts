@@ -26,6 +26,7 @@ export async function getProfile(req: Request, res: Response, next: NextFunction
 
 export async function getPost(req: Request<{postId: string}>, res: Response, next: NextFunction) {
     const { postId } = req.params
+    
     const post = await Post.findByPk(postId, {
         include: postIncludes
     })
