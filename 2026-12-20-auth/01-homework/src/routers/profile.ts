@@ -1,8 +1,9 @@
 import { json, Router } from "express";
 import { createPost, deletePost, getPost, getProfile, updatePost } from "../controllers/profile/controller.js";
 import bodyValidation from "../middlewares/validation/body-validation.js";
-import { newPostValidator, postIdValidator, updatePostValidator } from "../controllers/profile/validator.js";
+import { newPostValidator,  updatePostValidator } from "../controllers/profile/validator.js";
 import paramsValidation from "../middlewares/validation/params-validation.js";
+import { postIdValidator } from "../controllers/common/validator.js";
 
 const profileRouter = Router()
 

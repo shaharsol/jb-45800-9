@@ -10,6 +10,4 @@ export const updatePostValidator = Joi.object({
     body: Joi.string().min(12).optional(),
 })
 
-export const postIdValidator = Joi.object({
-    postId: Joi.string().uuid().required()
-})
+
