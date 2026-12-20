@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.socket.io/4.8.4/socket.io.min.js" integrity="sha384-fBrXvbDtHoeKWJ/hcA6M+YGueiDW+h45I7V6F2kD1S8bOkrF9rZYPLVkCR6BLR/1" crossorigin="anonymous"></script>
+    <script defer>
+        const socket = io('ws://localhost:3010')
+        socket.on('welcome', payload => {
+            document.getElementById('my-id').innerHTML = payload.id
+        })
+
+        socket.on('new user', payload => {
+            document.getElementById('users').innerHTML += `<li>${payload.id}</li>`
+        })
+    </script>
+</head>
+<body>
+    <h1>socket.io client demo</h1>    
+
+    <h2 id="my-id"></h2>
+
+    <ol id="users">
+
+    </ol>
+</body>
+</html>
