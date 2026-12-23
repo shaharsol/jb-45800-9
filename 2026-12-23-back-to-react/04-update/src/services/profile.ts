@@ -1,8 +1,11 @@
 import axios from "axios"
 import type Post from "../models/Post"
 import type Draft from "../models/Draft"
+import { useContext } from "react"
+import AuthContext from "../components/auth/auth/AuthContext"
 
 export async function getProfile(jwt: string): Promise<Post[]> {
+    const { jwt: jjj } = useContext(AuthContext)
     const { data } = await axios<Post[]>(`${import.meta.env.VITE_WEB_SERVER}/profile`, {
         headers: {
             'Authorization': `Bearer ${jwt}`
