@@ -1,23 +1,23 @@
-import { useContext, useEffect } from "react"
+import { useEffect } from "react"
 import { useAppDispatch, useAppSelector } from "../../../redux/hooks"
-import { getFeed } from "../../../services/feed"
-import AuthContext from "../../auth/auth/AuthContext"
 import { populate } from "../../../redux/feed-slice"
 import Post from "../post/Post"
 import useTitle from "../../../hooks/use-title"
+import useFeedService from "../../../hooks/use-feed-service"
 
 export default function Feed() {
     useTitle('Froyke - Feed')
 
     const feed = useAppSelector(state => state.feedSlice.feed)
     const dispatch = useAppDispatch()
-    const { jwt } = useContext(AuthContext)
+
+    const feedService = useFeedService()
 
     useEffect(() => {
         (async() => {
             try {
                 if (feed.length === 0) {
-                    const postsInFeed = await getFeed(jwt)
+                    const postsInFeed = await feedService.getFeed()
                     dispatch(populate(postsInFeed))
                 }                
             } catch (e) {
