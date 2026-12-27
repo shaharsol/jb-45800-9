@@ -1,0 +1,33 @@
+import { useEffect } from "react"
+import Follow from "../follow/Follow"
+import './Following.css'
+import { useAppDispatch, useAppSelector } from "../../../redux/hooks"
+import { populate } from "../../../redux/following-slice"
+import useFollowingService from "../../../hooks/use-following-service"
+
+export default function Following () {
+
+    // const [following, setFollowing] = useState<User[]>([])
+    const following = useAppSelector(state => state.followingSlice.following)
+    const dispatch = useAppDispatch()
+
+    const followingService = useFollowingService()
+
+    useEffect(() => {
+        (async () => {
+            try {
+                const following = await followingService.getFollowing()
+                dispatch(populate(following))
+                // setFollowing(following)
+            } catch (e) {
+                alert(e)
+            }
+        })()
+    }, [])
+
+    return (
+        <div className="Following">
+            {following.map(follow => <Follow key={follow.id} follow={follow}/>)}
+        </div>
+    )
+}
