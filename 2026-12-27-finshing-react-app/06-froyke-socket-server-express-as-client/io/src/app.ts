@@ -13,6 +13,10 @@ server.on('connection', socket => {
     socket.on('connection from express', payload => {
         console.log('the above connection is from an express server')
     })
+
+    socket.on('post update', paylaod => {
+        console.log(`post id ${paylaod.post.id} was updated, need to inform users ${paylaod.recipients}`)
+    })
 })
 
 const port = config.get<number>('port')

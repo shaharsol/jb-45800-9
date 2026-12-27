@@ -3,6 +3,7 @@ import User from "../../models/User.js";
 import Post from "../../models/Post.js";
 import Comment from "../../models/Comment.js";
 import { postIncludes } from "../../types/posts.js";
+import socket from "../../services/io/io.js";
 
 export async function getProfile(req: Request, res: Response, next: NextFunction) {
 
@@ -131,6 +132,18 @@ export async function updatePost(req: Request<{ postId: string }, {}, { title: s
         await post.save()
 
         res.json(post)
+
+        const { followers } = await User.findByPk(userId, {
+            include: [ {
+                model: User,
+                as: 'followers'
+            } ]
+        })
+
+        socket.emit('post update', {
+            post,
+            recipients: [post.userId, ...followers.map(({id}) => id)]
+        })
 
     } catch (e) {
         next(e)
