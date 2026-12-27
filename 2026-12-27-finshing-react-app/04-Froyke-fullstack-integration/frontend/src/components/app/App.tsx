@@ -10,7 +10,8 @@ function App() {
 
   return (
     <>
-      {!jwt && <Login />}
+      {/* instead of <Login /> I'd expect to draw a component that contains both <Login /> and <Signup /> */}
+      {!jwt && <Login />} 
       {jwt && <Layout />}
     </>
   )
