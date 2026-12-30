@@ -1,0 +1,8 @@
+.Signup {
+    border: 1px dashed pink;
+}
+
+.Signup > form {
+    display: flex;
+    flex-direction: column;
+}
