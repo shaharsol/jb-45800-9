@@ -1,0 +1,8 @@
+.Login {
+    border: 1px dashed purple;
+}
+
+.Login > form {
+    display: flex;
+    flex-direction: column;
+}
